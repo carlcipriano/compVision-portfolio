@@ -49,15 +49,15 @@ footer{color:var(--mut);font-size:.9rem;padding:30px 0 50px;border-top:1px solid
 <div class="w">
 <header>
 <div class="bars" aria-hidden="true"><i style="height:8%"></i><i style="height:14%"></i><i style="height:30%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:100%"></i><i style="height:72%"></i><i style="height:48%"></i><i style="height:34%"></i><i style="height:52%"></i><i style="height:70%"></i><i style="height:44%"></i><i style="height:26%"></i><i style="height:15%"></i><i style="height:9%"></i><i style="height:5%"></i></div>
-<h1>Seven labs in teaching a computer to see</h1>
+<h1>Teaching Computers to See Through the 7 Lab Activities</h1>
 <p>Laboratory portfolio for CSST106 Perception and Computer Vision, Laguna State Polytechnic University, 1st Semester 2026–2027.</p>
-<p>By <strong>Your Name</strong>. Each lab below explains the idea, how the method works, and the code behind it.</p>
+<p>By <strong>Carl Henrik M. Cipriano</strong>. Each lab activities below explains the definition, how the method works, and the code behind it.</p>
 <nav aria-label="Labs"><a href="#l1">1 Images</a><a href="#l2">2 Edges</a><a href="#l3">3 Histograms</a><a href="#l4">4 SURF</a><a href="#l5">5 PCA</a><a href="#l6">6 YOLO</a><a href="#l7">7 Segmentation</a></nav>
 </header>
 
 <main>
 <details id="l1"><summary><h2>Lab 1: Image manipulation</h2><span>Weeks 1–2 · OpenCV basics</span></summary><div class="b">
-<h3>The idea</h3>
+<h3>Definition</h3>
 <p>To a computer, an image is just an array of numbers. A color image is a 3D array of shape <code>(height, width, channels)</code>, and each value (0–255) is the intensity of one channel at one pixel. OpenCV stores channels in <strong>BGR</strong> order, not RGB, which matters when you display images with other libraries.</p>
 <h3>How it works</h3>
 <ul>
@@ -79,7 +79,7 @@ rot = cv2.rotate(img, cv2.ROTATE_90_CLOCKWISE)</code></pre>
 <h3>Screenshots and results</h3><div class="gal" data-lab="1"></div></div></details>
 
 <details id="l2"><summary><h2>Lab 2: Edge detection (Sobel and Canny)</h2><span>Weeks 3–4 · finding object boundaries</span></summary><div class="b">
-<h3>The idea</h3>
+<h3>Definition</h3>
 <p>An edge is a place where brightness changes sharply, usually the boundary between objects. Detecting edges reduces an image to its structure, which is useful for later steps like segmentation and feature extraction.</p>
 <h3>How it works</h3>
 <p><strong>Preprocessing.</strong> Gaussian blur smooths the image first, because noise looks like tiny edges.</p>
@@ -95,7 +95,7 @@ canny = cv2.Canny(blur, 100, 200)</code></pre>
 <h3>Screenshots and results</h3><div class="gal" data-lab="2"></div></div></details>
 
 <details id="l3"><summary><h2>Lab 3: Histogram equalization and contrast</h2><span>Weeks 4–5 · global equalization, CLAHE</span></summary><div class="b">
-<h3>The idea</h3>
+<h3>Definition</h3>
 <p>A histogram counts how many pixels have each brightness level. A low-contrast image has its histogram squeezed into a narrow range. Equalization spreads that range out so details become visible.</p>
 <h3>How it works</h3>
 <ul>
@@ -115,7 +115,7 @@ color_eq = cv2.cvtColor(yuv, cv2.COLOR_YUV2BGR)</code></pre>
 <h3>Screenshots and results</h3><div class="gal" data-lab="3"></div></div></details>
 
 <details id="l4"><summary><h2>Lab 4: SURF feature detection</h2><span>Week 6 · keypoints and descriptors</span></summary><div class="b">
-<h3>The idea</h3>
+<h3>Definition</h3>
 <p>Features are distinctive spots (corners, blobs) that can be found again in another photo of the same scene, even if it was scaled or rotated. They make matching, stitching and object recognition possible.</p>
 <h3>How it works</h3>
 <ul>
@@ -135,7 +135,7 @@ out = cv2.drawKeypoints(gray, kp, None, (255, 0, 0),
 <h3>Screenshots and results</h3><div class="gal" data-lab="4"></div></div></details>
 
 <details id="l5"><summary><h2>Lab 5: PCA and eigenfaces</h2><span>Weeks 7–8 · dimensionality reduction and face recognition</span></summary><div class="b">
-<h3>The idea</h3>
+<h3>Definition</h3>
 <p>A small face image already has about 1,850 pixel values, so each face is a point in a very high-dimensional space. PCA finds the few directions along which faces vary the most. Those directions, viewed as images, look like ghostly faces and are called <strong>eigenfaces</strong>.</p>
 <h3>How it works</h3>
 <ul>
@@ -160,7 +160,7 @@ print(classification_report(y_test, clf.predict(X_test_pca)))</code></pre>
 <h3>Screenshots and results</h3><div class="gal" data-lab="5"></div></div></details>
 
 <details id="l6"><summary><h2>Lab 6: Object detection with YOLO</h2><span>Weeks 8–9 · pre-trained and custom models</span></summary><div class="b">
-<h3>The idea</h3>
+<h3>Definition</h3>
 <p>YOLO (“You Only Look Once”) finds <em>what</em> objects are in an image and <em>where</em>, by predicting bounding boxes with class labels and confidence scores in a single pass through the network. That speed makes real-time webcam detection possible.</p>
 <h3>How it works</h3>
 <ul>
@@ -180,7 +180,7 @@ results[0].show()</code></pre>
 <h3>Screenshots and results</h3><div class="gal" data-lab="6"></div></div></details>
 
 <details id="l7"><summary><h2>Lab 7: Image segmentation</h2><span>Week 13 · four families of methods</span></summary><div class="b">
-<h3>The idea</h3>
+<h3>Definition</h3>
 <p>Segmentation divides an image into meaningful regions, assigning each pixel to a group. The lab compares four approaches, each suited to different images.</p>
 <h3>How it works</h3>
 <ul>
