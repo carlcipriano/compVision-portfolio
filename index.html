@@ -209,13 +209,11 @@ cnts, _ = cv2.findContours(edges, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)</c
 <script>
 /* ADD YOUR IMAGES HERE. Put files in an "images" folder, then list them under the lab number. */
 const LAB_IMAGES = {
-  1: [ /* {src:"images/lab1-original.png", caption:"Original image"}, {src:"images/lab1-gray.png", caption:"Grayscale"} */ ],
-  2: [],
-  3: [],
-  4: [],
-  5: [],
-  6: [],
-  7: []
+  1: [ {src:"images/Figure_1.png", caption:"Original image"} ],
+  2: [ {src:"images/Figure_2.png", caption:"Sobel and Canny"} ],
+  3: [ {src:"images/Figure_3a.png", caption:"Histogram Equalization"}, {src:"images/Figure_3b.png", caption:"Histogram Contrast"}],
+  4: [{src:"images/Figure_4.png"}, {src:"images/Figure_4b.png"}],
+  7: [{src:"images/Figure_7.png", caption:"Image Segmentation in 7 different cases."}]
 };
 const lb=document.getElementById("lb");
 lb.addEventListener("click",()=>lb.close());
