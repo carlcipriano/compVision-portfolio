@@ -157,7 +157,6 @@ print(classification_report(y_test, clf.predict(X_test_pca)))</code></pre>
 <p><strong>Centering:</strong> PCA measures variance around the mean, so without centering the first component would mostly point at the mean itself.</p>
 <p><strong>What is lost:</strong> low-variance detail such as fine texture and subtle expressions. Lighting and pose changes can also hurt recognition, which is a limit of this approach.</p>
 <p>To find how many components keep 90% variance, plot <code>pca.explained_variance_ratio_.cumsum()</code> and read where it crosses 0.9. Add your own result here.</p></div>
-<h3>Screenshots and results</h3><div class="gal" data-lab="5"></div></div></details>
 
 <details id="l6"><summary><h2>Lab 6: Object detection with YOLO</h2><span>Weeks 8–9 · pre-trained and custom models</span></summary><div class="b">
 <h3>Definition</h3>
@@ -177,7 +176,6 @@ results = best("new_image.jpg")
 results[0].show()</code></pre>
 <div class="q"><b>Object detection vs image classification</b>
 <p>Classification gives one label for the whole image (“this photo contains a dog”). Detection locates every object with a box and label. In a street photo, classification might say “street”; detection returns each car, person and bicycle with its position, which is what a self-driving system needs.</p></div>
-<h3>Screenshots and results</h3><div class="gal" data-lab="6"></div></div></details>
 
 <details id="l7"><summary><h2>Lab 7: Image segmentation</h2><span>Week 13 · four families of methods</span></summary><div class="b">
 <h3>Definition</h3>
