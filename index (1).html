@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSST106 Lab Portfolio · Perception and Computer Vision</title>
+<style>
+:root{--bg:#f2f4f7;--card:#fff;--ink:#151a22;--mut:#5b6575;--line:#d9dee6;--acc:#2350ff;--code:#101521;--codeink:#dfe7f5}
+@media (prefers-color-scheme:dark){:root{--bg:#10141b;--card:#171d27;--ink:#e8edf5;--mut:#9aa6b8;--line:#2a3342;--acc:#7b9bff;--code:#0a0e15;--codeink:#dfe7f5}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Iowan Old Style","Palatino Linotype",Georgia,serif}
+.w{max-width:860px;margin:0 auto;padding:0 20px}
+header{padding:56px 0 28px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:64px;margin-bottom:22px}
+.bars i{flex:1;background:var(--ink);border-radius:1px 1px 0 0;opacity:.85}
+h1{font:700 clamp(2rem,6vw,3.4rem)/1.05 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em;margin:0 0 14px}
+header p{color:var(--mut);margin:0 0 8px;max-width:62ch}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px}
+nav a{font:14px "Helvetica Neue",Arial,sans-serif;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);padding:6px 12px;border-radius:99px}
+nav a:hover,nav a:focus-visible{border-color:var(--acc);color:var(--acc);outline:none}
+details{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:6px;margin:16px 0;scroll-margin-top:16px}
+summary{cursor:pointer;padding:18px 20px;list-style:none;display:block}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+summary h2{font:700 1.3rem/1.2 "Helvetica Neue",Arial,sans-serif;margin:0 0 4px}
+summary span{color:var(--mut);font-size:.95rem}
+summary:after{content:"+";float:right;font:300 1.6rem/1 sans-serif;margin-top:-34px;color:var(--acc)}
+details[open] summary:after{content:"–"}
+.b{padding:0 20px 20px}
+.b h3{font:700 1rem "Helvetica Neue",Arial,sans-serif;margin:22px 0 6px}
+.b p,.b li{margin:0 0 10px}
+.b ul{padding-left:20px;margin:0 0 10px}
+pre{background:var(--code);color:var(--codeink);padding:14px 16px;border-radius:6px;overflow-x:auto;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:10px 0}
+code{font:.88em ui-monospace,Menlo,Consolas,monospace;background:var(--bg);padding:1px 5px;border-radius:3px}
+pre code{background:none;padding:0}
+.q{border-top:1px dashed var(--line);padding-top:6px}
+.q b{font-family:"Helvetica Neue",Arial,sans-serif;font-size:.95rem}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:10px 0}
+.gal figure{margin:0}.gal img{width:100%;display:block;border-radius:6px;border:1px solid var(--line);cursor:zoom-in}
+.gal figcaption{font-size:.85rem;color:var(--mut);margin-top:4px;line-height:1.4}
+.empty{grid-column:1/-1;border:1px dashed var(--line);padding:14px;border-radius:6px;color:var(--mut);font-size:.9rem}
+dialog{border:0;padding:0;background:none;max-width:94vw;max-height:94vh}dialog::backdrop{background:rgba(0,0,0,.8)}
+dialog img{max-width:94vw;max-height:88vh;display:block;margin:auto;border-radius:6px}dialog p{color:#fff;text-align:center;margin:8px 0 0;font-size:.95rem}
+footer{color:var(--mut);font-size:.9rem;padding:30px 0 50px;border-top:1px solid var(--line);margin-top:30px}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="bars" aria-hidden="true"><i style="height:8%"></i><i style="height:14%"></i><i style="height:30%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:100%"></i><i style="height:72%"></i><i style="height:48%"></i><i style="height:34%"></i><i style="height:52%"></i><i style="height:70%"></i><i style="height:44%"></i><i style="height:26%"></i><i style="height:15%"></i><i style="height:9%"></i><i style="height:5%"></i></div>
+<h1>Seven labs in teaching a computer to see</h1>
+<p>Laboratory portfolio for CSST106 Perception and Computer Vision, Laguna State Polytechnic University, 1st Semester 2026–2027.</p>
+<p>By <strong>Your Name</strong>. Each lab below explains the idea, how the method works, and the code behind it.</p>
+<nav aria-label="Labs"><a href="#l1">1 Images</a><a href="#l2">2 Edges</a><a href="#l3">3 Histograms</a><a href="#l4">4 SURF</a><a href="#l5">5 PCA</a><a href="#l6">6 YOLO</a><a href="#l7">7 Segmentation</a></nav>
+</header>
+
+<main>
+<details id="l1"><summary><h2>Lab 1: Image manipulation</h2><span>Weeks 1–2 · OpenCV basics</span></summary><div class="b">
+<h3>The idea</h3>
+<p>To a computer, an image is just an array of numbers. A color image is a 3D array of shape <code>(height, width, channels)</code>, and each value (0–255) is the intensity of one channel at one pixel. OpenCV stores channels in <strong>BGR</strong> order, not RGB, which matters when you display images with other libraries.</p>
+<h3>How it works</h3>
+<ul>
+<li><strong>Load and inspect:</strong> <code>cv2.imread</code> returns the array; <code>img.shape</code> gives its dimensions.</li>
+<li><strong>Grayscale:</strong> three channels are collapsed into one weighted brightness value per pixel, leaving a 2D array.</li>
+<li><strong>Pixel access:</strong> <code>img[y, x]</code> reads a pixel (row first, then column). Assigning a new value changes that pixel directly.</li>
+<li><strong>Crop, resize, rotate:</strong> cropping is plain array slicing; resizing interpolates new pixel values; rotation rearranges the array.</li>
+</ul>
+<pre><code>import cv2
+img = cv2.imread("input.jpg")
+print(img.shape)                       # (H, W, 3)
+gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+img[50, 50] = (0, 0, 255)              # one red pixel (BGR)
+roi = img[100:300, 150:400]            # crop: rows, then columns
+small = cv2.resize(img, (320, 240))    # (width, height)
+rot = cv2.rotate(img, cv2.ROTATE_90_CLOCKWISE)</code></pre>
+<h3>Takeaway</h3>
+<p>Every later lab builds on this: filters, features and neural networks all operate on these arrays. Real uses include photo editing, document scanning and the preprocessing step of nearly every vision pipeline.</p>
+<h3>Screenshots and results</h3><div class="gal" data-lab="1"></div></div></details>
+
+<details id="l2"><summary><h2>Lab 2: Edge detection (Sobel and Canny)</h2><span>Weeks 3–4 · finding object boundaries</span></summary><div class="b">
+<h3>The idea</h3>
+<p>An edge is a place where brightness changes sharply, usually the boundary between objects. Detecting edges reduces an image to its structure, which is useful for later steps like segmentation and feature extraction.</p>
+<h3>How it works</h3>
+<p><strong>Preprocessing.</strong> Gaussian blur smooths the image first, because noise looks like tiny edges.</p>
+<p><strong>Sobel</strong> slides two 3×3 kernels over the image. One approximates the horizontal gradient (<code>dx</code>), the other the vertical gradient (<code>dy</code>). Combining them with <code>cv2.magnitude</code> gives edge strength at every pixel.</p>
+<p><strong>Canny</strong> is a multi-step pipeline: compute gradients, thin edges to one pixel wide (non-maximum suppression), then apply two thresholds. Pixels above the high threshold are strong edges; pixels between the thresholds are kept only if they connect to a strong edge (hysteresis).</p>
+<pre><code>blur = cv2.GaussianBlur(img, (3, 3), 0)
+sx = cv2.Sobel(blur, cv2.CV_64F, 1, 0, ksize=3)
+sy = cv2.Sobel(blur, cv2.CV_64F, 0, 1, ksize=3)
+sobel = cv2.magnitude(sx, sy)
+canny = cv2.Canny(blur, 100, 200)</code></pre>
+<div class="q"><b>Differences between the two edge maps</b>
+<p>Sobel output is a grayscale map: edges are thick, and their brightness shows gradient strength, so faint texture and noise also show up. Canny output is binary and thin, with cleaner, more connected contours because of non-maximum suppression and hysteresis. Sobel is simple and fast and shows edge direction well; Canny is better when you need clear outlines, but its thresholds need tuning.</p></div>
+<h3>Screenshots and results</h3><div class="gal" data-lab="2"></div></div></details>
+
+<details id="l3"><summary><h2>Lab 3: Histogram equalization and contrast</h2><span>Weeks 4–5 · global equalization, CLAHE</span></summary><div class="b">
+<h3>The idea</h3>
+<p>A histogram counts how many pixels have each brightness level. A low-contrast image has its histogram squeezed into a narrow range. Equalization spreads that range out so details become visible.</p>
+<h3>How it works</h3>
+<ul>
+<li><strong>Global equalization</strong> (<code>cv2.equalizeHist</code>) builds the cumulative distribution of pixel values and uses it as a mapping, so frequent intensities get stretched apart. It works on one channel, so for color images equalize only the luminance (Y in YUV, or V in HSV) to avoid shifting colors.</li>
+<li><strong>Contrast stretching</strong> linearly rescales the range between the darkest and brightest pixels to 0–255.</li>
+<li><strong>CLAHE</strong> (adaptive) splits the image into tiles and equalizes each one, with a <em>clip limit</em> that caps how much any bin can be amplified. This keeps local detail while limiting noise.</li>
+</ul>
+<pre><code>eq = cv2.equalizeHist(gray)
+clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))
+cl = clahe.apply(gray)
+
+yuv = cv2.cvtColor(img, cv2.COLOR_BGR2YUV)     # color image
+yuv[:, :, 0] = cv2.equalizeHist(yuv[:, :, 0])
+color_eq = cv2.cvtColor(yuv, cv2.COLOR_YUV2BGR)</code></pre>
+<div class="q"><b>Why it matters</b>
+<p>Equalization makes dark or washed-out images readable and gives later algorithms stronger edges and features to work with. Global equalization can over-brighten smooth regions and amplify noise; CLAHE handles uneven lighting better. Applications: medical X-rays, satellite and aerial photos, night surveillance and license-plate reading.</p></div>
+<h3>Screenshots and results</h3><div class="gal" data-lab="3"></div></div></details>
+
+<details id="l4"><summary><h2>Lab 4: SURF feature detection</h2><span>Week 6 · keypoints and descriptors</span></summary><div class="b">
+<h3>The idea</h3>
+<p>Features are distinctive spots (corners, blobs) that can be found again in another photo of the same scene, even if it was scaled or rotated. They make matching, stitching and object recognition possible.</p>
+<h3>How it works</h3>
+<ul>
+<li><strong>Detection:</strong> SURF finds blob-like points using an approximation of the Hessian determinant. It uses box filters over an <em>integral image</em>, which makes the computation very fast and independent of filter size.</li>
+<li><strong>Description:</strong> around each keypoint, it measures Haar wavelet responses to assign an orientation and build a 64-number descriptor, a numeric fingerprint of that patch.</li>
+<li><strong>Matching:</strong> descriptors from two images are compared by distance; close pairs are likely the same physical point.</li>
+</ul>
+<pre><code>surf = cv2.xfeatures2d.SURF_create(hessianThreshold=400)
+kp, des = surf.detectAndCompute(gray, None)
+out = cv2.drawKeypoints(gray, kp, None, (255, 0, 0),
+        cv2.DRAW_MATCHES_FLAGS_DRAW_RICH_KEYPOINTS)</code></pre>
+<p>This needs <code>opencv-contrib-python</code>, and SURF is patented. <code>ORB</code> is the free alternative.</p>
+<div class="q"><b>Questions</b>
+<p><strong>Hessian threshold:</strong> a higher value keeps only stronger blobs, giving fewer keypoints; a lower value gives many more, including weak and noisy ones.</p>
+<p><strong>Descriptors:</strong> they let the same point be recognized in a different image, which is the basis of matching.</p>
+<p><strong>SURF vs SIFT vs ORB:</strong> SURF is faster than SIFT with similar robustness; ORB is faster still and free, but less robust to large scale changes.</p></div>
+<h3>Screenshots and results</h3><div class="gal" data-lab="4"></div></div></details>
+
+<details id="l5"><summary><h2>Lab 5: PCA and eigenfaces</h2><span>Weeks 7–8 · dimensionality reduction and face recognition</span></summary><div class="b">
+<h3>The idea</h3>
+<p>A small face image already has about 1,850 pixel values, so each face is a point in a very high-dimensional space. PCA finds the few directions along which faces vary the most. Those directions, viewed as images, look like ghostly faces and are called <strong>eigenfaces</strong>.</p>
+<h3>How it works</h3>
+<ul>
+<li>Load the Labeled Faces in the Wild images (people with at least 70 photos) and flatten each into a vector.</li>
+<li>Fit PCA on the <em>training</em> set only. It centers the data, then finds orthogonal directions sorted by how much variance they explain. Keep the top 150.</li>
+<li>Project train and test faces onto those 150 components. Each face becomes 150 weights instead of ~1,850 pixels.</li>
+<li>Train an RBF-kernel SVM on the weights to identify the person.</li>
+</ul>
+<pre><code>pca = PCA(n_components=150, svd_solver="randomized", whiten=True).fit(X_train)
+eigenfaces = pca.components_.reshape((150, h, w))
+X_train_pca = pca.transform(X_train)
+X_test_pca = pca.transform(X_test)
+clf = SVC(kernel="rbf", class_weight="balanced").fit(X_train_pca, y_train)
+print(classification_report(y_test, clf.predict(X_test_pca)))</code></pre>
+<div class="q"><b>Concepts</b>
+<p><strong>Why reduce dimensions:</strong> it cuts compute and overfitting, and removes redundant, noisy directions.</p>
+<p><strong>First vs second component:</strong> the first captures the largest variance; the second captures the most remaining variance while being orthogonal to the first.</p>
+<p><strong>Whitening:</strong> rescales every component to unit variance, so no single component dominates the distance calculations an RBF SVM relies on.</p>
+<p><strong>Centering:</strong> PCA measures variance around the mean, so without centering the first component would mostly point at the mean itself.</p>
+<p><strong>What is lost:</strong> low-variance detail such as fine texture and subtle expressions. Lighting and pose changes can also hurt recognition, which is a limit of this approach.</p>
+<p>To find how many components keep 90% variance, plot <code>pca.explained_variance_ratio_.cumsum()</code> and read where it crosses 0.9. Add your own result here.</p></div>
+<h3>Screenshots and results</h3><div class="gal" data-lab="5"></div></div></details>
+
+<details id="l6"><summary><h2>Lab 6: Object detection with YOLO</h2><span>Weeks 8–9 · pre-trained and custom models</span></summary><div class="b">
+<h3>The idea</h3>
+<p>YOLO (“You Only Look Once”) finds <em>what</em> objects are in an image and <em>where</em>, by predicting bounding boxes with class labels and confidence scores in a single pass through the network. That speed makes real-time webcam detection possible.</p>
+<h3>How it works</h3>
+<ul>
+<li><strong>Inference:</strong> a pre-trained nano model detects common objects (people, cars, bottles) out of the box.</li>
+<li><strong>Custom dataset:</strong> collect images, annotate them with LabelImg or Roboflow, and save one <code>.txt</code> per image with lines <code>class_id x_center y_center width height</code>, all normalized to 0–1. Organize <code>images/</code> and <code>labels/</code> into <code>train</code> and <code>val</code>, and describe them in <code>data.yaml</code>.</li>
+<li><strong>Training:</strong> fine-tuning starts from pre-trained weights, so a small dataset can still work. Watch the loss curves.</li>
+<li><strong>Evaluation:</strong> validation reports precision, recall and mAP (how well predicted boxes overlap the true ones).</li>
+</ul>
+<pre><code>from ultralytics import YOLO
+model = YOLO("yolo11n.pt")
+model.train(data="data.yaml", epochs=100, imgsz=640)
+best = YOLO("runs/detect/train/weights/best.pt")
+results = best("new_image.jpg")
+results[0].show()</code></pre>
+<div class="q"><b>Object detection vs image classification</b>
+<p>Classification gives one label for the whole image (“this photo contains a dog”). Detection locates every object with a box and label. In a street photo, classification might say “street”; detection returns each car, person and bicycle with its position, which is what a self-driving system needs.</p></div>
+<h3>Screenshots and results</h3><div class="gal" data-lab="6"></div></div></details>
+
+<details id="l7"><summary><h2>Lab 7: Image segmentation</h2><span>Week 13 · four families of methods</span></summary><div class="b">
+<h3>The idea</h3>
+<p>Segmentation divides an image into meaningful regions, assigning each pixel to a group. The lab compares four approaches, each suited to different images.</p>
+<h3>How it works</h3>
+<ul>
+<li><strong>Thresholding:</strong> pixels above a cutoff become foreground. Otsu’s method picks the cutoff automatically from the histogram; adaptive thresholding computes it per neighborhood to handle uneven lighting.</li>
+<li><strong>Region-based:</strong> region growing expands from seed pixels by adding similar neighbors. Watershed treats intensity as terrain and floods it from markers, which separates touching objects.</li>
+<li><strong>Edge-based:</strong> Canny finds boundaries, then closed contours are used to outline objects.</li>
+<li><strong>Semantic:</strong> a deep network (DeepLab, U-Net) labels every pixel with a class such as “road” or “person”.</li>
+</ul>
+<pre><code>_, otsu = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+adapt = cv2.adaptiveThreshold(gray, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
+                              cv2.THRESH_BINARY, 11, 2)
+edges = cv2.Canny(gray, 100, 200)
+cnts, _ = cv2.findContours(edges, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)</code></pre>
+<div class="q"><b>Comparison</b>
+<p><strong>Thresholding.</strong> Advantage: very fast and simple. Limit: fails on low-contrast or textured images.</p>
+<p><strong>Region-based.</strong> Advantage: produces connected, coherent regions. Limit: sensitive to seed choice and prone to over-segmentation.</p>
+<p><strong>Edge-based.</strong> Advantage: gives precise boundaries. Limit: noise and broken edges produce open contours.</p>
+<p><strong>Semantic.</strong> Advantage: understands what each region is. Limit: needs labeled training data and heavy computation.</p>
+<p>When ground truth exists, compare results with IoU (intersection over union).</p></div>
+<h3>Screenshots and results</h3><div class="gal" data-lab="7"></div></div></details>
+</main>
+
+<footer>CSST106 Perception and Computer Vision · College of Computer Studies, Laguna State Polytechnic University</footer>
+</div>
+<dialog id="lb" aria-label="Image viewer"><img alt=""><p></p></dialog>
+<script>
+/* ADD YOUR IMAGES HERE. Put files in an "images" folder, then list them under the lab number. */
+const LAB_IMAGES = {
+  1: [ /* {src:"images/lab1-original.png", caption:"Original image"}, {src:"images/lab1-gray.png", caption:"Grayscale"} */ ],
+  2: [],
+  3: [],
+  4: [],
+  5: [],
+  6: [],
+  7: []
+};
+const lb=document.getElementById("lb");
+lb.addEventListener("click",()=>lb.close());
+document.querySelectorAll(".gal").forEach(g=>{
+  const n=g.dataset.lab, list=LAB_IMAGES[n]||[];
+  if(!list.length){
+    g.innerHTML='<div class="empty">No images yet. Add files to the images folder, then list them under <code>'+n+'</code> in <code>LAB_IMAGES</code> near the bottom of index.html.</div>';
+    return;
+  }
+  list.forEach(it=>{
+    const f=document.createElement("figure"), im=new Image();
+    im.src=it.src; im.alt=it.caption||"Lab "+n+" result"; im.loading="lazy";
+    im.onerror=()=>{f.innerHTML='<div class="empty">Image not found: <code></code></div>';f.querySelector("code").textContent=it.src};
+    im.onclick=()=>{lb.querySelector("img").src=it.src;lb.querySelector("p").textContent=it.caption||"";lb.showModal()};
+    f.append(im);
+    if(it.caption){const c=document.createElement("figcaption");c.textContent=it.caption;f.append(c)}
+    g.append(f);
+  });
+});
+</script>
+</body>
+</html>
